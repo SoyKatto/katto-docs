@@ -29,6 +29,7 @@ export default defineConfig({
 						{ label: 'Assets (Audio e Imágenes)', slug: 'catocinema/assets' },
 						{ label: 'Disparadores', slug: 'catocinema/triggers' },
 						{ label: 'API para Desarrolladores', slug: 'catocinema/api' },
+						{ label: 'Historial de Versiones', slug: 'catocinema/changelog' },
 					],
 				},
 				{

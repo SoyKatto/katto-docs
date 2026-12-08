@@ -36,8 +36,9 @@ Al terminar, cada espectador recupera su **modo de juego** y su **invulnerabilid
 * Con **Devolver espectadores al final** desactivado, el espectador se queda donde estaba la cámara, pero se le baja al suelo (o se le saca de los bloques) para que no caiga ni se asfixie.
 * Si un espectador muere durante la escena (por ejemplo con `STAY` y sin invulnerabilidad), su cinemática termina y ve la pantalla de muerte normal.
 * Con varios espectadores, todos ven la escena en la dimensión del primero, aunque estuvieran en otra.
-* Solo pueden ver cinemáticas los jugadores que tienen el mod en su cliente. Si se intenta reproducir una escena a alguien sin el mod (por ejemplo, con un disparador), no se le incluye y recibe un aviso; los demás espectadores la ven con normalidad.
+* Los jugadores sin el mod en su cliente también entran en la escena (modo de juego, teletransportes y restauración al final), pero no ven la cámara, los subtítulos, el audio ni los VFX. La escena no los espera en la precarga.
 * Al empezar se cierra cualquier cofre o contenedor que el espectador tuviera abierto, para que no se pierda ni se desincronice el objeto que llevaba en el cursor.
+* Durante la escena, y hasta 2 segundos después de volver, los espectadores y los actores no acumulan caída: no reciben daño por caída ni se oye el golpe al aterrizar, aunque reaparezcan un poco en el aire.
 * Mientras ve la cinemática, el espectador cuenta como activo, así que no le expulsa el tiempo de inactividad del servidor (`player-idle-timeout`). Los plugins de AFK con su propio sistema pueden seguir marcándolo.
 * Las entidades creadas con `SPAWN` se eliminan solas si quedan en el mundo tras un cierre inesperado del servidor.
 * Los bloques cambiados por clips **Bloque** y **Rellenar** con **Restaurar al final** se apuntan en `pending_blocks.json`. También se guarda el contenido de cofres, barriles, hornos, etc. Si el servidor se cae en mitad de la escena, se restauran al volver a arrancar. Los cofres y demás contenedores recuperan su contenido, y al romperlos durante la escena no sueltan los objetos al suelo.
@@ -50,6 +51,7 @@ Con el modo `SPECTATOR`, la zona donde empieza la cámara se carga **en segundo 
 * Si la zona ya estaba cargada, la escena empieza al instante. Si tarda demasiado (por ejemplo, un terreno sin generar), empieza igualmente a los **15 segundos**.
 * Al llegar, el espectador ve unas décimas de segundo en negro mientras su cliente termina de recibir el terreno, como un fundido de entrada.
 * El tiempo de la escena no empieza a contar hasta que todos están listos, así que no se pierde nada del principio.
+* Las **skins** de los actores (NPC, acciones Skin y las indicadas en `/cinema play`) también se descargan en esa carga en segundo plano, en cualquier modo (incluido `STAY`): el espectador sigue jugando y solo se le lleva a la cinemática cuando su cliente las tiene. Si alguna tarda más de 5 segundos, se empieza igualmente.
 * Con `STAY`, si la cámara empieza **cerca** del espectador (dentro de la distancia de visión del servidor), no se le mueve ni cambia su modo de juego. Si empieza **lejos** o en otra dimensión, se comporta como `SPECTATOR` (precarga, espectador y viaje a la cámara) y al terminar se le devuelve siempre a donde estaba con su modo de juego.
 
 ### Saltar la Cinemática

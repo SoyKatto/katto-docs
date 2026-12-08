@@ -1,0 +1,26 @@
+---
+title: Historial de Versiones
+description: Cambios de cada versión de CatoCinema.
+---
+
+## 1.0.4
+
+* **Nueva interfaz con el estilo de CatoAPI**: el editor, sus diálogos, desplegables, campos y el HUD de grabación usan ahora la paleta, las cajas biseladas, los botones y los sonidos de CatoAPI. Requiere **CatoAPI 1.6-beta** o superior.
+* **Visor 16:9 completo**: la previsualización del editor se encaja entera en el hueco libre de la interfaz en proporción 16:9, en lugar de quedar tapada por los paneles. Los gizmos y los efectos de pantalla se dibujan dentro del recuadro.
+* Los paneles del editor son **opacos**: fuera del visor ya no se ve el mundo, para no confundirlo con lo que muestra la cámara.
+* Nuevo panel **Escena** a la izquierda con la lista de pistas, actores y clips para seleccionarlos rápido. El espacio de los costados se reparte entre este panel y el inspector.
+* La **ayuda (?)** incluye ahora una sección **Botones** que explica los que no se entienden por su nombre, y se puede desplazar.
+* Corregido: con un plano **POV** la cámara quedaba dentro de la cabeza del actor; ahora el actor se oculta mientras la cámara está en sus ojos, como en primera persona.
+
+## 1.0.3
+
+* Los jugadores **sin el mod** en su cliente ya no se quedan fuera de las cinemáticas: entran en la escena (modo de juego, teletransportes y restauración al final), aunque no ven la cámara, los subtítulos, el audio ni los VFX. El editor sigue necesitando el mod.
+* **Detección del mod más fiable** al entrar al servidor: el servidor lo reintenta durante unos segundos y el cliente también se anuncia por su cuenta. Antes, a veces no se detectaba hasta volver a entrar.
+* Ya no se oyen **sonidos de caída** durante las cinemáticas ni justo al volver: espectadores y actores no acumulan caída mientras dura la escena y 2 segundos después.
+* Plugin de Spigot: corregido el error al iniciar por el `plugin.yml`.
+
+## 1.0.2
+
+* **Skins de actores al reproducir**: `/cinema play <escena> [jugadores] [actor skin ...]` permite usar una escena como plantilla con distintas skins (ver [Comandos](/catocinema/commands/#skins-de-los-actores-al-reproducir)). También disponible en la [API](/catocinema/api/).
+* Las **skins se precargan en segundo plano** antes de empezar: el espectador sigue jugando y solo se le lleva a la cinemática cuando su cliente las tiene (máximo 5 segundos).
+* Corregido: los actores no se sentaban (acción **Sentarse**) en NeoForge y Forge.

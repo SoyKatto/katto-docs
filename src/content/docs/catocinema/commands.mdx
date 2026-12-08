@@ -55,6 +55,17 @@ Después de los jugadores puedes indicar pares **actor skin** para usar la escen
 * No afecta a los actores `MODEL` ni a los mobs.
 * También se aplica a las escenas encadenadas. Si algún actor no existe, se avisa en el chat.
 
+#### Si una Skin no Aparece
+
+Las skins se descargan de los servidores de Mojang en el cliente de cada espectador. Si falla, el actor sale con la skin por defecto (Steve o Alex). Lo habitual es:
+
+* **El nombre no existe o está mal escrito**: tiene que ser el nombre exacto de una cuenta de Minecraft (premium). Las cuentas renombradas pierden el nombre antiguo.
+* **Demasiadas peticiones**: si se piden muchas skins a la vez, Mojang puede rechazar algunas durante un rato.
+* **Mojang caído o lento**, o un cliente sin acceso a sus servidores (por ejemplo, sin cuenta oficial).
+* **Reintento tras un fallo**: cuando una skin falla, el cliente no la vuelve a pedir hasta pasado **1 minuto**, aunque corrijas el nombre.
+
+Cada fallo queda en el log del cliente como `No se pudo cargar la skin de <nombre>`, junto con el motivo.
+
 <Aside>
 Los nombres de escena usan minúsculas, números, `_` y `-`. Si escribes mayúsculas o espacios se normalizan automáticamente.
 </Aside>
